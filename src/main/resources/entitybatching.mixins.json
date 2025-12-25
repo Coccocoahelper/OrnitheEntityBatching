@@ -1,0 +1,16 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "me.mixces.entitybatching.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "client": [
+    "BufferBuilderAccessor",
+    "ModelPartMixin",
+    "QuadMixin"
+  ],
+  "server": [
+  ],
+  "injectors": {
+    "defaultRequire": 1
+	}
+}

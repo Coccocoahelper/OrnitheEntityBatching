@@ -1,22 +1,17 @@
 {
 	"schemaVersion": 1,
-	"id": "entityculling",
+	"id": "entitybatching",
 	"version": "${version}",
-	"name": "Entity Culling",
-	"description": "Entity culling/batching based on Patcher's code.",
+	"name": "Entity Batching",
+	"description": "Entity batching based on Patcher's code.",
 	"authors": [
     	"Sk1er & Patcher developers",
     	"Mixces"
 	],
     "license": "CC BY-NC-SA 4.0",
 	"environment": "client",
-	"entrypoints": {
-		"init": [
-      		"me.mixces.entityculling.EntityCulling"
-		]
-	},
 	"mixins": [
-		"entityculling.mixins.json"
+		"entitybatching.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.14.21",

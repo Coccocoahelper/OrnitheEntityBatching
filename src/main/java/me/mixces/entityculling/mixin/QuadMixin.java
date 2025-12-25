@@ -1,4 +1,4 @@
-package me.mixces.entityculling.mixin;
+package me.mixces.entitybatching.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 public class QuadMixin {
 
     @Unique
-    private boolean entityCulling$drawOnSelf;
+    private boolean entityBatching$drawOnSelf;
 
     @WrapOperation(
 		method = "compile",
@@ -24,9 +24,9 @@ public class QuadMixin {
 			target = "Lcom/mojang/blaze3d/vertex/BufferBuilder;begin(ILcom/mojang/blaze3d/vertex/VertexFormat;)V"
 		)
 	)
-    private void entityCulling$beginDraw(BufferBuilder instance, int drawMode, VertexFormat format, Operation<Void> original) {
-        entityCulling$drawOnSelf = !((BufferBuilderAccessor) instance).getBuilding();
-        if (entityCulling$drawOnSelf) {
+    private void entityBatching$beginDraw(BufferBuilder instance, int drawMode, VertexFormat format, Operation<Void> original) {
+        entityBatching$drawOnSelf = !((BufferBuilderAccessor) instance).getBuilding();
+        if (entityBatching$drawOnSelf) {
 			original.call(instance, drawMode, DefaultVertexFormat.POSITION_TEX_NORMAL);
 		}
     }
@@ -38,8 +38,8 @@ public class QuadMixin {
 			target = "Lcom/mojang/blaze3d/vertex/Tessellator;end()V"
 		)
 	)
-    private void entityCulling$endDraw(Tessellator instance, Operation<Void> original) {
-        if (entityCulling$drawOnSelf) {
+    private void entityBatching$endDraw(Tessellator instance, Operation<Void> original) {
+        if (entityBatching$drawOnSelf) {
 			original.call(instance);
 		}
     }

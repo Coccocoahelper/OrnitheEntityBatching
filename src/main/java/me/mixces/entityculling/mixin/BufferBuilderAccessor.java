@@ -1,4 +1,4 @@
-package me.mixces.entityculling.mixin;
+package me.mixces.entitybatching.mixin;
 
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import org.spongepowered.asm.mixin.Mixin;

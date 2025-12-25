@@ -1,4 +1,4 @@
-package me.mixces.entityculling.mixin;
+package me.mixces.entitybatching.mixin;
 
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.Tessellator;
@@ -17,14 +17,14 @@ public class ModelPartMixin {
     private boolean compiled;
 
     @Unique
-	private boolean entityCulling$compiledState;
+	private boolean entityBatching$compiledState;
 
     @Inject(
 		method = "render",
 		at = @At("HEAD")
 	)
-    private void entityCulling$resetCompiled(float j, CallbackInfo ci) {
-        if (!entityCulling$compiledState) {
+    private void entityBatching$resetCompiled(float j, CallbackInfo ci) {
+        if (!entityBatching$compiledState) {
             compiled = false;
         }
     }
@@ -36,8 +36,8 @@ public class ModelPartMixin {
 			target = "Lcom/mojang/blaze3d/vertex/Tessellator;getBuilder()Lcom/mojang/blaze3d/vertex/BufferBuilder;"
 		)
 	)
-    private void entityCulling$beginRendering(CallbackInfo ci) {
-        entityCulling$compiledState = true;
+    private void entityBatching$beginRendering(CallbackInfo ci) {
+        entityBatching$compiledState = true;
 		Tessellator.getInstance().getBuilder().begin(7, DefaultVertexFormat.ENTITY);
     }
 
@@ -49,7 +49,7 @@ public class ModelPartMixin {
 			remap = false
 		)
 	)
-    private void entityCulling$draw(CallbackInfo ci) {
+    private void entityBatching$draw(CallbackInfo ci) {
 		Tessellator.getInstance().end();
     }
 }
